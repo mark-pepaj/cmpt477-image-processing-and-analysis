@@ -62,7 +62,6 @@ def smart_filter(img, W=(np.array([[1, 2, 1], [2, 4, 2], [1, 2, 1]]) / 16)):
 # this function takes an image and a filter size and computes arithmetic mean filtering
 # by passing a mean filter to the linear_filter function
 def mean_filter(img, window_size=3):
-    
     return linear_convolution_filter(img, np.ones((window_size, window_size)) / window_size**2)
 
 

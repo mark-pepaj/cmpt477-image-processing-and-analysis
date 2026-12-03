@@ -1,0 +1,232 @@
+\documentclass[12pt, letterpaper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{verbatim}
+\usepackage{tikz}
+\usepackage[margin = 1in]{geometry}
+\linespread{1.2}
+\usepackage{centernot}
+\usepackage{float}
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{xcolor}
+\pagecolor[rgb]{0,0,0}
+\color[rgb]{0.8,0.8,0.8}
+
+\makeatletter
+\renewcommand\thesubsection{%
+  \thesection.\number\numexpr\value{subsection}-1\relax
+}
+\makeatother
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\lhead{CMPT 477}
+\chead{Mark Pepaj}
+\rhead{\today}
+\cfoot{Page \thepage}
+\renewcommand{\footrulewidth}{0.4pt}% default is 0pt
+
+\renewcommand{\thesubsection}{\small{\alph{subsection})}}
+
+\begin{document}
+    {\centering\LARGE\textbf{Project 7}\par}
+    \section*{Rank Order ER Filter (Adaptive ER)}
+        \textbf{Source Image:} Pepper\_Impulse.tif
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Impulse Noise Filtering in the Luminosity Channel}\\
+                \cline{1-3}
+                Clean Image & Noisy Image & Y Channel Filtered\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/Pepper.png} &  \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse.png} & \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse_filtered_Y.png}\\
+                \hline
+            \end{tabular}
+        \end{table}
+        \begin{table}[htbp]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{RMSE/PSNR of Noisy and Filtered Image}\\
+                \cline{1-3}
+                Channel & Noisy Image & Filtered Image\\
+                \hline
+                Y & $7.469$, $30.665$ & $6.081$, $32.451$\\
+                \hline
+            \end{tabular}
+        \end{table}
+        The Rank Order ER filter in the luminosity channel is able to filter most of the impulse noise in the image. However, since noise is different for each RGB channel, it is not sufficient to filter only the luminosity channel. A lot of the noise is left unfiltered while some details are also lost.
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Impulse Noise Filtering of R, G, and B Channels Separately}\\ 
+                \cline{1-3}
+                Original Image & Noisy Image & Filtered Image\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/Pepper.png} &  \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse.png} & \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse_filtered_RGB.png}\\
+                \hline
+            \end{tabular}
+        \end{table}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{RMSE/PSNR of Noisy and Filtered Image}\\
+                \cline{1-3}
+                Channel & Noisy Image & Filtered Image\\
+                \hline
+                Y & $7.469,  30.665$ & $6.76, 31.532$\\
+                \hline
+                R & $9.780,  28.323$ & $5.704, 33.008$\\
+                \hline
+                G & $11.485, 26.928$ & $9.788, 28.317$\\
+                \hline
+                B & $11.298, 27.071$ & $5.456, 33.393$\\
+                \hline
+            \end{tabular}
+        \end{table}
+        After processing the RGB channels separately with the Rank Order ER filter, the resulting image shows that most impulses have been filtered while on the other hand, some details have been lost. Filtering the RGB channels separately is shown here to be necessary since each channel is affected differently.
+    \section*{DRID Median Filter}
+        \textbf{Source Image:} Pepper\_Impulse.tif
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Impulse Noise Filtering in the Luminosity Channel}\\
+                \cline{1-3}
+                Clean Image & Noisy Image & Y Channel Filtered\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/Pepper.png} &  \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse.png} & \includegraphics[width=0.3\textwidth]{images/drid_Pepper_Impulse_filtered_Y.png}\\
+                \hline
+            \end{tabular}
+        \end{table}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{RMSE/PSNR of Noisy and Filtered Image}\\
+                \cline{1-3}
+                Channel & Noisy Image & Filtered Image\\
+                \hline
+                Y & $7.469, 30.665$ & $2.959, 38.708$\\
+                \hline
+            \end{tabular}
+        \end{table}
+        Processing just the luminosity channel with the DRID median filter shows decent results, cleaning some of the noise. However, since RGB channels are affected by different impulse noise, the DRID median filter cannot effectively remove all the impulses. In terms of PSNR, it performs better than Rank Order ER.
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Impulse Noise Filtering of R, G, and B Channels Separately}\\ 
+                \cline{1-3}
+                Original Image & Noisy Image & Filtered Image\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/Pepper.png} &  \includegraphics[width=0.3\textwidth]{images/Pepper_Impulse.png} & \includegraphics[width=0.3\textwidth]{images/drid_Pepper_Impulse_filtered_RGB.png}\\
+                \hline
+            \end{tabular}
+        \end{table}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{RMSE/PSNR of Noisy and Filtered Image}\\
+                \cline{1-3}
+                Channel & Noisy Image & Filtered Image\\
+                \hline
+                Y & $7.469, 30.665$ & $2.18, 41.361$\\
+                \hline
+                R & $9.78, 28.324$ & $3.420, 37.449$\\
+                \hline
+                G & $11.485, 26.928$ & $3.003, 38.580$\\
+                \hline
+                B & $11.298, 27.071$ & $3.03, 38.507$\\
+                \hline
+            \end{tabular}
+        \end{table}
+        Processing the RGB channels separately with the DRID median filter performs better than when processing just the luminosity channel and performs much better than the Rank Order ER filter. It is able to remove all impulse noise in each channel without removing much detail.\clearpage
+    \section*{Enhancement of Saturation}
+        \textbf{Source Image:} Temple\_LowSaturationColor.tif
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Saturation Enhancement w/ Histogram Equalization}\\ 
+                \cline{1-3}
+                Original Image & Min: 0, Max: 90 & Min: 10, Max: 75\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/Temple\_LowSaturationColor.png} &  \includegraphics[width=0.3\textwidth]{images/Temple_EnhancedSaturation1.png} & \includegraphics[width=0.3\textwidth]{images/Temple_EnhancedSaturation2.png}\\
+                \hline
+            \end{tabular}
+        \end{table}
+        After trying various combinations of min and max for the Histogram Equalization algorithm, two well performing pairs for this image were (0, 90), and (10, 75). While there are other good choices for min and max, these enhanced the saturation without over saturating the colors. As seen in the table, the enhanced images look more vibrant compared to the discolored image which looks dull.
+    \section*{Hue Correction}
+        \textbf{Source Image:} BaloonsDistortColor.tif
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{|c|c|c|}
+                \cline{1-3}
+                \multicolumn{3}{|c|}{Hue Correction}\\ 
+                \cline{1-3}
+                Original Image & H = H + 0.085 & H = H + 0.095\\
+                \hline
+                \includegraphics[width=0.3\textwidth]{images/BaloonsDistortedColor.png} &  \includegraphics[width=0.3\textwidth]{images/BaloonsCorrectedHue1.png} & \includegraphics[width=0.3\textwidth]{images/BaloonsCorrectedHue2.png}\\
+                \hline
+            \end{tabular}
+        \end{table}                
+        In my rgb2hsi() function, H is normalized to [0, 1] by division by 360, since H is an angle. So to correct the hue channel (H), I added a small number between 0 and 1 to slightly shift the angle of H. Adding 0.085 and 0.095 to H changed the dominant color in the image to blue instead of green. As shown in the table above, the sky is a more natural color than before.\clearpage
+    \section*{Sobel Edge Detection}
+        \textbf{Source Image:} Airplane-F16.tif
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Horizontal}\\ 
+                    \cline{1-3}
+                    Original Image & RGB & Luma\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/Airplane-F16.png} &  \includegraphics[width=0.3\textwidth]{images/Airplane-F16_RGB_h.png} & \includegraphics[width=0.3\textwidth]{images/Airplane-F16_Y_h.png}\\
+                    \hline
+                \end{tabular}
+            \end{table}                
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Vertical}\\ 
+                    \cline{1-3}
+                    Original Image & RGB & Luma\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/Airplane-F16.png} &  \includegraphics[width=0.3\textwidth]{images/Airplane-F16_RGB_v.png} & \includegraphics[width=0.3\textwidth]{images/Airplane-F16_Y_v.png}\\
+                    \hline
+                \end{tabular}
+            \end{table}                
+            Detecting edges in the RGB channels and the Y channel yield rather similar results in terms of edges that were detected. However, examining the colors in the resulting images shows that detecting edges in the Y channel performs color segmentation, while detecting edges in the RGB channels just highlights edges. Additionally, detecting horizontal and vertical edges give quite different results but shows that Airplane-F16.tif contains more horizontal edges than vertical edges.\clearpage
+    \section*{Unsharp Masking}
+        \textbf{Source Image:} Airplane-F16.tif
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    Original Image & $k_{R}$:$1.35$, $k_{G}$:$1.35$, $k_{B}$:$1.2$ & $k_{Y}$:$2.25$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/Airplane-F16.png} &  \includegraphics[width=0.3\textwidth]{images/Airplane-F16_RGB_sharp.png} & \includegraphics[width=0.3\textwidth]{images/Airplane-F16_Y_sharp.png}\\
+                    \hline
+                \end{tabular}
+            \end{table}                
+            Sharpening the RGB channels separately and sharpening the Y channel then converting back to RGB seems to yield similar results, even when using different values of $k$ for each channel. Sharpening the RGB channels separately has the advantage of allowing different channels to be processed differently. In Airplane-F16.tif, the red and green channels are slightly less sharp than the blue channel, therefore I used a higher value of $k$ for red and green channels than for blue. Processing the image in the RGB channels and the Y channel both result in some noise being enhanced, particularly in homogeneous areas, such as the clouds.
+\end{document}

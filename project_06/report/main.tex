@@ -1,0 +1,385 @@
+\documentclass[12pt, letterpaper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{mdframed}
+\usepackage{multicol}
+\usepackage{verbatim}
+\usepackage{tikz}
+\usepackage[margin = 1in]{geometry}
+\linespread{1.2}
+\usepackage{centernot}
+\usepackage{float}
+\usepackage{array}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{xcolor}
+\pagecolor[rgb]{0,0,0}
+\color[rgb]{0.8,0.8,0.8}
+
+\makeatletter
+\renewcommand\thesubsection{%
+  \thesection.\number\numexpr\value{subsection}-1\relax
+}
+\makeatother
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\lhead{CMPT 477}
+\chead{Mark Pepaj}
+\rhead{\today}
+\cfoot{Page \thepage}
+\renewcommand{\footrulewidth}{0.4pt}% default is 0pt
+
+\renewcommand{\thesubsection}{\small{\alph{subsection})}}
+
+\begin{document}
+    {\centering\LARGE\textbf{Project 7}\par}
+    \section*{Problem One (Additive Noise Filtering)}
+        \textbf{Source Image:} SailBoat.tif
+        \subsection{Hard Thresholding w/o Estimated $\sigma$}
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.2$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image ($\sigma = 25$)\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g02_bm3d_HT.png}\\
+                    \hline
+                                                                                 & \textbf{PSNR:} $29.014$ & \textbf{PSNR:} $30.776$\\ 
+                                                                               \hline
+                \end{tabular}
+            \end{table}
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.3$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image ($\sigma = 25$)\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g03.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g03_bm3d_HT.png}\\
+                    \hline
+                                                                                 & \textbf{PSNR:} $25.489$ & \textbf{PSNR:} $30.643$\\ 
+                                                                               \hline
+                \end{tabular}
+            \end{table}\newpage 
+        \subsection{Hard Thresholding \& Wiener Filtering w/o Estimated $\sigma$}
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.2$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=25$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g02_bm3d_ALL.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $29.001$ & \textbf{PSNR:} $31.601$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.3$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=25$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g03.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g03_bm3d_ALL.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $25.475$ & \textbf{PSNR:} $31.454$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}\newpage
+        \subsection{Hard Thresholding w/ Estimated $\sigma$ using Rank Order EV}
+            \begin{table}[htbp]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.2$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=8.985$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g02_bm3d_std_HT.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $29.032$ & \textbf{PSNR:} $35.171$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}
+            \begin{table}[htbp]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.3$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=11.695$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g03_bm3d_std_HT.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $25.502$ & \textbf{PSNR:} $33.503$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}\newpage
+        \subsection{Hard Thresholding \& Wiener Filtering w/ Estimated $\sigma$ using Rank Order EV}
+            \begin{table}[htbp]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.2$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=9.008$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g02_bm3d_std_ALL.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $28.986$ & \textbf{PSNR:} $36.098$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}
+            \begin{table}[htbp]
+                \centering
+                \begin{tabular}{|c|c|c|}
+                    \cline{1-3}
+                    \multicolumn{3}{|c|}{Gaussian Noise ($\sigma = 0.3$)}\\
+                    \cline{1-3}
+                    Clean Image & Noisy Image & Filtered Image $\sigma=11.726$\\
+                    \hline
+                    \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_g02.png} & \includegraphics[width=0.3\textwidth]{images/filtered_g03_bm3d_std_ALL.png}\\
+                    \hline
+                                                                               & \textbf{PSNR:} $25.484$ & \textbf{PSNR:} $33.911$ \\
+                                                                               \hline
+                \end{tabular}
+            \end{table}\newpage
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|}
+                    \cline{1-2}
+                    \multicolumn{2}{|c|}{Gaussian Noise ($\sigma = 0.2$)}\\
+                    \multicolumn{2}{|c|}{Smart Mean vs. Rank Order EV vs. BM3D}\\
+                    \cline{1-2}
+                    & PSNR\\ 
+                    \hline
+                    Noisy Image                   & 29.003\\
+                    \hline
+                    Smart Mean                    & 31.637\\
+                    \hline
+                    Rank Order EV                 & 31.252\\
+                    \hline
+                    BM3D (1 Phase)                & 30.765\\
+                    \hline
+                    BM3D (2 Phase)                & 31.557\\
+                    \hline
+                    BM3D (1 Phase; est. $\sigma$) & 35.147\\
+                    \hline
+                    BM3D (2 Phase; est. $\sigma$) & 36.102\\
+                    \hline
+                \end{tabular}
+            \end{table}
+            \begin{table}[H]
+                \centering
+                \begin{tabular}{|c|c|}
+                    \cline{1-2}
+                    \multicolumn{2}{|c|}{Gaussian Noise ($\sigma = 0.3$)}\\
+                    \multicolumn{2}{|c|}{Smart Mean vs. Rank Order EV vs. BM3D}\\
+                    \cline{1-2}
+                    & PSNR\\ 
+                    \hline
+                    Noisy Image                   & 25.482\\
+                    \hline
+                    Smart Mean                    & 30.43\\
+                    \hline
+                    Rank Order EV                 & 29.957\\
+                    \hline
+                    BM3D (1 Phase)                & 30.645\\
+                    \hline
+                    BM3D (2 Phase)                & 31.432\\
+                    \hline
+                    BM3D (1 Phase; est. $\sigma$) & 33.463\\
+                    \hline
+                    BM3D (2 Phase; est. $\sigma$) & 33.883\\
+                    \hline
+                \end{tabular}
+            \end{table}
+            The two tables above show the resulting PSNR after filtering an image artificially corrupted with Gaussian noise with $0.2\sigma$ and $0.3\sigma$. The BM3D filter performs better than the other filters and performs exceptionally well when used with an estimated noise standard deviation and with Hard Thresholding and Wiener filtering.\clearpage
+        \section*{Problem Two (Speckle Noise Filtering)}
+            \setcounter{subsection}{0}
+            \textbf{Source Image:} SailBoat.tif
+            \subsection{Hard Thresholding w/o Estimated $\sigma$}
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.05$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image ($\sigma = 25$)\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp005.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp005_bm3d_HT.png}\\
+                        \hline
+                                                                                     & \textbf{PSNR:} $34.495$ & \textbf{PSNR:} $30.826$\\ 
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.1$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image ($\sigma = 25$)\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp01.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp01_bm3d_HT.png}\\
+                        \hline
+                                                                                     & \textbf{PSNR:} $28.476$ & \textbf{PSNR:} $30.792$\\ 
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}\newpage 
+            \subsection{Hard Thresholding \& Wiener Filtering w/o Estimated $\sigma$}
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.05$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=25$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp005.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp005_bm3d_ALL.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $34.481$ & \textbf{PSNR:} $31.634$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.1$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=25$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp01.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp01_bm3d_ALL.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $28.474$ & \textbf{PSNR:} $31.572$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}\newpage
+            \subsection{Hard Thresholding w/ Estimated $\sigma$ using Rank Order EV}
+                \begin{table}[htbp]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.05$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=7.026$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp005.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp005_bm3d_std_HT.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $34.5$ & \textbf{PSNR:} $36.798$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[htbp]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.1$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=9.498$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp01.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp01_bm3d_std_HT.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $28.467$ & \textbf{PSNR:} $34.455$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}\newpage
+            \subsection{Hard Thresholding \& Wiener Filtering w/ Estimated $\sigma$ using Rank Order EV}
+                \begin{table}[htbp]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.05$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=7.0247$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp005.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp005_bm3d_std_ALL.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $38.715$ & \textbf{PSNR:} $34.486$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[htbp]
+                    \centering
+                    \begin{tabular}{|c|c|c|}
+                        \cline{1-3}
+                        \multicolumn{3}{|c|}{Speckle Noise ($\sigma = 0.1$)}\\
+                        \cline{1-3}
+                        Clean Image & Noisy Image & Filtered Image $\sigma=9.479$\\
+                        \hline
+                        \includegraphics[width=0.3\textwidth]{images/SailBoat.png} &  \includegraphics[width=0.3\textwidth]{images/noisy_sp01.png} & \includegraphics[width=0.3\textwidth]{images/filtered_sp01_bm3d_std_ALL.png}\\
+                        \hline
+                                                                                   & \textbf{PSNR:} $28.479$ & \textbf{PSNR:} $35.243$ \\
+                                                                                   \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{|c|c|}
+                        \cline{1-2}
+                        \multicolumn{2}{|c|}{Speckle Noise {$0.05\sigma$}}\\
+                        \multicolumn{2}{|c|}{Smart Mean vs. Rank Order EV vs. BM3D}\\
+                        \cline{1-2}
+                        & PSNR\\ 
+                        \hline
+                        Noisy Image                   & 34.397\\
+                        \hline
+                        Smart Mean                    & 32.533\\
+                        \hline
+                        Rank Order EV                 & 32.169\\
+                        \hline
+                        BM3D (1 Phase)                & 30.833\\
+                        \hline
+                        BM3D (2 Phase)                & 31.629\\
+                        \hline
+                        BM3D (1 Phase; est. $\sigma$) & 36.796\\
+                        \hline
+                        BM3D (2 Phase; est. $\sigma$) & 38.697\\
+                        \hline
+                    \end{tabular}
+                \end{table}
+                \begin{table}[H]
+                   \centering
+                    \begin{tabular}{|c|c|}
+                        \cline{1-2}
+                        \multicolumn{2}{|c|}{Speckle Noise {$0.1\sigma$}}\\
+                        \multicolumn{2}{|c|}{Smart Mean vs. Rank Order EV vs. BM3D}\\
+                        \cline{1-2}
+                        & PSNR\\ 
+                        \hline
+                        Noisy Image                   & 28.466\\
+                        \hline
+                        Smart Mean                    & 31.494\\
+                        \hline
+                        Rank Order EV                 & 31.119\\
+                        \hline
+                        BM3D (1 Phase)                & 30.790\\
+                        \hline
+                        BM3D (2 Phase)                & 31.582\\
+                        \hline
+                        BM3D (1 Phase; est. $\sigma$) & 34.464\\
+                        \hline
+                        BM3D (2 Phase; est. $\sigma$) & 35.257\\
+                        \hline
+                    \end{tabular}
+                \end{table}
+                The two tables above show the resulting PSNR after filtering an image artificially corrupted with Speckle noise with $0.05\sigma$ and $0.1\sigma$. Without using an estimation of the noise standard deviation, the BM3D is comparative to the other filters. However, when using an estimation of the noise standard deviation and both Hard Thresholding and Wiener filtering, the BM3D filter outperforms the other filters and scores a high PSNR.\clearpage
+\end{document}
